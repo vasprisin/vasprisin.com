@@ -10,14 +10,14 @@
 // - embeds: the YouTube players. They load only after the visitor allows YouTube and
 //   presses play. Taking the yes back removes any loaded player.
 // Global Privacy Control is treated as "Reject all" when no choice was saved yet.
-// The site has no privacy page yet, so the banner links none (set PRIVACY_URL when it does).
+// The banner links the privacy page at /privacy.
 ---
 
 <script>
   import 'vanilla-cookieconsent/dist/cookieconsent.css';
   import * as CC from 'vanilla-cookieconsent';
 
-  const PRIVACY_URL: string | null = null;
+  const PRIVACY_URL: string | null = '/privacy';
   const privacyLine = PRIVACY_URL ? ` More in our <a href="${PRIVACY_URL}">privacy policy</a>.` : '';
 
   const hasSavedChoice = /(?:^|;\s*)cc_cookie=/.test(document.cookie);

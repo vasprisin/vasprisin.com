@@ -1,0 +1,127 @@
+---
+export const prerender = true;
+
+import BlogLayout from '../layouts/BlogLayout.astro';
+
+const SITE_URL = 'https://vasprisin.com';
+const pageUrl = `${SITE_URL}/privacy`;
+---
+<BlogLayout
+  title="Privacy policy | vasprisin"
+  description="What this site collects, why, who handles it, the cookies it uses and how to reach me about your data."
+  canonical={pageUrl}
+  ogType="website">
+
+  <div class="vp-band vp-band--light">
+    <div class="vp-band-inner">
+      <section id="privacy" class="vp-section vp-blog-shell" data-section="privacy" data-section-v="1">
+        <article class="vp-blog-article">
+          <header class="vp-blog-article-head">
+            <div class="vp-eyebrow">
+              <span class="vp-eyebrow-num">★</span>
+              <span class="vp-eyebrow-sep">—</span>
+              <span>Privacy</span>
+            </div>
+            <h1 class="vp-blog-article-title">Privacy policy</h1>
+            <p class="vp-blog-article-desc">Last updated 12 December 2026</p>
+          </header>
+
+          <div class="vp-prose">
+            <h2>Who I am</h2>
+            <p>
+              vasprisin.com is the personal site of Priyanshu Singh. I decide how the details you send through this
+              site are used. Questions about your data: <a href="mailto:vp@vasprisin.com">vp@vasprisin.com</a>.
+            </p>
+
+            <h2>What I collect</h2>
+            <ul>
+              <li><strong>Newsletter sign-up</strong> (the form on the page and the pop-up): your first name and email.</li>
+              <li>
+                <strong>Contact form:</strong> your first and last name, email, inquiry type, subject and message, plus
+                your phone number and LinkedIn link if you give them.
+              </li>
+            </ul>
+            <p>I do not use analytics, ad tools or visitor tracking on this site.</p>
+
+            <h2>Why I use it</h2>
+            <ul>
+              <li>Contact form: to read your message and reply to you. You also get one email confirming I received it.</li>
+              <li>Newsletter: to send you the newsletter you asked for. You get one welcome email when you sign up.</li>
+            </ul>
+            <p>
+              The legal basis is your consent for the newsletter, and my legitimate interest in answering messages
+              people send me for the contact form.
+            </p>
+
+            <h2>Who handles it for me</h2>
+            <ul>
+              <li><strong>Railway</strong> hosts the site and runs the form.</li>
+              <li><strong>Airtable</strong> stores what you send through any form.</li>
+              <li><strong>Brevo</strong> sends the confirmation emails and holds the newsletter list.</li>
+            </ul>
+            <p>
+              Some of these services are based outside the UK, so your details may be handled in other countries.
+            </p>
+
+            <h2>Things that load from other sites</h2>
+            <ul>
+              <li><strong>Google Fonts</strong>: every page loads its fonts from Google, so Google receives your IP address.</li>
+              <li>
+                <strong>jsDelivr</strong>: the home page loads the phone-number field from jsDelivr, so it receives your IP
+                address.
+              </li>
+              <li>
+                <strong>YouTube</strong>: videos use YouTube's privacy-enhanced mode (youtube-nocookie.com). Nothing loads from
+                YouTube until you allow videos and press play. YouTube may then set its own cookies.
+              </li>
+            </ul>
+
+            <h2>Cookies and similar storage</h2>
+            <ul>
+              <li><strong>cc_cookie</strong> (essential): remembers your cookie choice. Kept for 182 days.</li>
+              <li>
+                <strong>vp-popup-shown</strong> (essential, stored in your browser tab, not a cookie): stops the newsletter
+                pop-up showing twice. Cleared when you close the tab.
+              </li>
+              <li><strong>YouTube cookies</strong>: only if you allow videos and press play.</li>
+            </ul>
+            <p>
+              Change your choice any time with <button type="button" class="vp-privacy-cc" data-cc="show-preferencesModal" aria-haspopup="dialog">Cookie settings</button>.
+              If your browser sends a Global Privacy Control signal, I treat it as Reject all.
+            </p>
+
+            <h2>How long I keep it</h2>
+            <p>
+              No fixed deletion period is set yet. You can ask me to delete your details at any time.
+            </p>
+
+            <h2>Your rights</h2>
+            <p>
+              You can ask to see, correct or delete your details, or to restrict how I use them.
+              <strong>You can object to marketing at any time</strong>, and you can stop the newsletter whenever you like.
+              Email <a href="mailto:vp@vasprisin.com">vp@vasprisin.com</a>.
+            </p>
+            <p>
+              If you are unhappy with how I handle your data, tell me first. You can also complain to the UK Information
+              Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>.
+            </p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+</BlogLayout>
+
+<style>
+  .vp-privacy-cc {
+    font: inherit;
+    color: inherit;
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    letter-spacing: inherit;
+    text-transform: none;
+  }
+</style>
