@@ -1,0 +1,282 @@
+---
+// Cookie banner (GODAIBOS 6.2, D5): vanilla-cookieconsent, bundled from npm and served
+// from this site. No CDN, no outside request before a choice.
+//
+// Categories (research file 11 s.5): necessary / analytics / marketing / embeds.
+// - necessary: always on (site + the saved choice itself, cookie `cc_cookie`).
+// - analytics, marketing: nothing on this site uses them today. Any tag added later must be
+//   written as <script type="text/plain" data-category="analytics" ...> so it only runs
+//   after a yes; the library runs it on consent and the cookies below are cleared on a no.
+// - embeds: the YouTube players. They load only after the visitor allows YouTube and
+//   presses play. Taking the yes back removes any loaded player.
+// Global Privacy Control is treated as "Reject all" when no choice was saved yet.
+// The site has no privacy page yet, so the banner links none (set PRIVACY_URL when it does).
+---
+
+<script>
+  import 'vanilla-cookieconsent/dist/cookieconsent.css';
+  import * as CC from 'vanilla-cookieconsent';
+
+  const PRIVACY_URL: string | null = null;
+  const privacyLine = PRIVACY_URL ? ` More in our <a href="${PRIVACY_URL}">privacy policy</a>.` : '';
+
+  const hasSavedChoice = /(?:^|;\s*)cc_cookie=/.test(document.cookie);
+  const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+  const gpcReject = gpc && !hasSavedChoice;
+
+  // ---- YouTube (embeds category) ----------------------------------------------------
+  const YT_ID = /^[\w-]+$/;
+
+  function loadPlayer(facade: HTMLElement) {
+    const id = facade.getAttribute('data-yt-id');
+    if (!id || !YT_ID.test(id)) return;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+    f.title = facade.getAttribute('data-yt-title') || 'YouTube video player';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.setAttribute('data-vp-yt-player', '');
+    // Keep the original button so the player can be taken out again if consent is withdrawn.
+    (f as HTMLIFrameElement & { _vpFacade?: HTMLElement })._vpFacade = facade;
+    facade.replaceWith(f);
+    f.focus();
+  }
+
+  function askForYouTube(facade: HTMLElement) {
+    const frame = facade.parentElement;
+    if (!frame || frame.querySelector('.vp-yt-ask')) return;
+    const box = document.createElement('div');
+    box.className = 'vp-yt-ask';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'YouTube consent');
+    box.innerHTML =
+      '<p>This video plays from YouTube, which may set its own cookies.</p>' +
+      '<div class="vp-yt-ask-btns">' +
+      '<button type="button" class="vp-yt-ask-yes">Allow YouTube and play</button>' +
+      '<button type="button" class="vp-yt-ask-no">Not now</button>' +
+      '</div>';
+    frame.appendChild(box);
+    const yes = box.querySelector<HTMLButtonElement>('.vp-yt-ask-yes')!;
+    const no = box.querySelector<HTMLButtonElement>('.vp-yt-ask-no')!;
+    yes.addEventListener('click', () => {
+      const keep = CC.getUserPreferences().acceptedCategories.filter((c) => c !== 'embeds');
+      CC.acceptCategory([...keep, 'embeds']);
+      box.remove();
+      loadPlayer(facade);
+    });
+    no.addEventListener('click', () => {
+      box.remove();
+      facade.focus();
+    });
+    yes.focus();
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    const facade = target && target.closest ? (target.closest('.vp-yt-facade') as HTMLElement | null) : null;
+    if (!facade) return;
+    if (CC.acceptedCategory('embeds')) loadPlayer(facade);
+    else askForYouTube(facade);
+  });
+
+  function removePlayers() {
+    document.querySelectorAll<HTMLIFrameElement>('iframe[data-vp-yt-player]').forEach((f) => {
+      const facade = (f as HTMLIFrameElement & { _vpFacade?: HTMLElement })._vpFacade;
+      f.src = 'about:blank';
+      if (facade) f.replaceWith(facade);
+      else f.remove();
+    });
+  }
+
+  // ---- Banner ----------------------------------------------------------------------
+  CC.run({
+    revision: 1,
+    autoShow: !gpcReject,
+    hideFromBots: true,
+    disablePageInteraction: false,
+    cookie: { name: 'cc_cookie', expiresAfterDays: 182, sameSite: 'Lax' },
+    guiOptions: {
+      consentModal: { layout: 'box', position: 'bottom left', equalWeightButtons: true, flipButtons: false },
+      preferencesModal: { layout: 'box', equalWeightButtons: true, flipButtons: false },
+    },
+    categories: {
+      necessary: { enabled: true, readOnly: true },
+      analytics: {
+        autoClear: {
+          cookies: [{ name: /^_ga/ }, { name: '_gid' }, { name: /^ph_/ }],
+          reloadPage: true,
+        },
+      },
+      marketing: {
+        autoClear: {
+          cookies: [{ name: /^_fbp/ }, { name: /^_gcl/ }, { name: /^_lf/ }],
+          reloadPage: true,
+        },
+      },
+      embeds: {},
+    },
+    onChange: ({ changedCategories }) => {
+      if (changedCategories.includes('embeds') && !CC.acceptedCategory('embeds')) removePlayers();
+    },
+    language: {
+      default: 'en',
+      translations: {
+        en: {
+          consentModal: {
+            title: 'Cookies',
+            description:
+              'This site uses a few essential cookies to work. Everything else is optional, and nothing optional loads until you say yes. You can change your choice any time under Cookie settings at the bottom of the page.' +
+              privacyLine,
+            acceptAllBtn: 'Accept all',
+            acceptNecessaryBtn: 'Reject all',
+            showPreferencesBtn: 'Settings',
+          },
+          preferencesModal: {
+            title: 'Cookie settings',
+            acceptAllBtn: 'Accept all',
+            acceptNecessaryBtn: 'Reject all',
+            savePreferencesBtn: 'Save my choices',
+            closeIconLabel: 'Close',
+            sections: [
+              {
+                title: 'Your choice',
+                description:
+                  'Pick what may load. Essential cookies stay on. If your browser sends a Global Privacy Control signal, we treat it as Reject all.' +
+                  privacyLine,
+              },
+              {
+                title: 'Essential',
+                description: 'Keep the site working and remember your cookie choice. Always on.',
+                linkedCategory: 'necessary',
+              },
+              {
+                title: 'Analytics',
+                description: 'Count visits and see which pages people read. Not used on this site today. If added, it loads only with your yes.',
+                linkedCategory: 'analytics',
+              },
+              {
+                title: 'Marketing',
+                description: 'Ads and tools that show which companies visit. Not used on this site today. If added, it loads only with your yes.',
+                linkedCategory: 'marketing',
+              },
+              {
+                title: 'Videos',
+                description:
+                  'YouTube videos. A video loads from YouTube only when you press play, and YouTube may then set its own cookies.',
+                linkedCategory: 'embeds',
+              },
+              {
+                title: 'Questions',
+                description: 'Email <a href="mailto:vp@vasprisin.com">vp@vasprisin.com</a>.',
+              },
+            ],
+          },
+        },
+      },
+    },
+  }).then(() => {
+    if (gpcReject) CC.acceptCategory([]);
+  });
+</script>
+
+<style is:global>
+  #cc-main {
+    --cc-font-family: var(--font-sans, 'Geist', 'Helvetica Neue', Arial, sans-serif);
+    --cc-modal-border-radius: 2px;
+    --cc-btn-border-radius: 2px;
+    --cc-bg: var(--paper-50, #fbf9f4);
+    --cc-primary-color: var(--ink-900, #14110e);
+    --cc-secondary-color: var(--ink-700, #3a332a);
+    --cc-link-color: var(--accent-700, #7a2828);
+    --cc-btn-primary-bg: var(--ink-900, #14110e);
+    --cc-btn-primary-color: var(--paper-50, #fbf9f4);
+    --cc-btn-primary-border-color: var(--ink-900, #14110e);
+    --cc-btn-primary-hover-bg: var(--accent-700, #7a2828);
+    --cc-btn-primary-hover-color: var(--paper-50, #fbf9f4);
+    --cc-btn-primary-hover-border-color: var(--accent-700, #7a2828);
+    --cc-btn-secondary-bg: transparent;
+    --cc-btn-secondary-color: var(--ink-900, #14110e);
+    --cc-btn-secondary-border-color: var(--ink-900, #14110e);
+    --cc-btn-secondary-hover-bg: var(--paper-200, #ece6d7);
+    --cc-btn-secondary-hover-color: var(--ink-900, #14110e);
+    --cc-btn-secondary-hover-border-color: var(--ink-900, #14110e);
+    --cc-separator-border-color: var(--rule-soft, #d6cfbe);
+    --cc-toggle-on-bg: var(--ink-900, #14110e);
+    --cc-toggle-off-bg: var(--ink-300, #a29a8c);
+    --cc-toggle-on-knob-bg: var(--paper-50, #fbf9f4);
+    --cc-toggle-off-knob-bg: var(--paper-50, #fbf9f4);
+    --cc-toggle-readonly-bg: var(--paper-300, #ddd4bf);
+    --cc-toggle-readonly-knob-bg: var(--paper-50, #fbf9f4);
+    --cc-toggle-readonly-knob-icon-color: var(--paper-300, #ddd4bf);
+    --cc-cookie-category-block-bg: var(--paper-100, #f5f1e8);
+    --cc-cookie-category-block-border: var(--rule-faint, #e8e1cf);
+    --cc-cookie-category-block-hover-bg: var(--paper-200, #ece6d7);
+    --cc-cookie-category-block-hover-border: var(--rule-soft, #d6cfbe);
+    --cc-cookie-category-expanded-block-bg: var(--paper-50, #fbf9f4);
+    --cc-cookie-category-expanded-block-hover-bg: var(--paper-100, #f5f1e8);
+    --cc-overlay-bg: rgba(20, 17, 14, 0.55);
+    --cc-footer-bg: var(--paper-100, #f5f1e8);
+    --cc-footer-color: var(--ink-700, #3a332a);
+    --cc-footer-border-color: var(--rule-soft, #d6cfbe);
+  }
+  #cc-main .cm__title,
+  #cc-main .pm__title {
+    font-family: var(--font-display, 'Instrument Serif', Georgia, serif);
+    font-weight: 400;
+    font-size: 1.6em;
+    letter-spacing: -0.01em;
+  }
+  #cc-main .cm,
+  #cc-main .pm {
+    border: 1px solid var(--rule-strong, #14110e);
+    box-shadow: none;
+  }
+
+  /* Footer "Cookie settings" link: looks like the rest of the footer meta line. */
+  .vp-cookie-settings {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .vp-cookie-settings:hover,
+  .vp-cookie-settings:focus-visible { color: var(--paper-50, #fbf9f4); }
+
+  /* YouTube ask box, shown over a video before YouTube is allowed. */
+  .vp-yt-ask {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 18px;
+    text-align: center;
+    background: #0f0f0f;
+    color: rgba(245, 241, 232, 0.86);
+    font-family: var(--font-sans, 'Geist', Arial, sans-serif);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .vp-yt-ask p { margin: 0; max-width: 32ch; }
+  .vp-yt-ask-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .vp-yt-ask button {
+    font: 500 13px/1 var(--font-sans, 'Geist', Arial, sans-serif);
+    padding: 10px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    border: 1px solid var(--paper-100, #f5f1e8);
+  }
+  .vp-yt-ask-yes { background: var(--paper-100, #f5f1e8); color: var(--ink-900, #14110e); }
+  .vp-yt-ask-no { background: transparent; color: var(--paper-100, #f5f1e8); }
+  .vp-yt-ask button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+</style>

@@ -1,5 +1,6 @@
 ---
 import { FEATURED, altFor } from '../data/gallery';
+import CookieConsent from '../components/CookieConsent.astro';
 
 export const prerender = true;
 const SITE_URL = 'https://vasprisin.com';
@@ -1015,6 +1016,7 @@ const websiteJsonLd = {
         <span>© 2026 Priyanshu Singh</span>
         <span>London <span class="vp-dot">·</span> Dubai <span class="vp-dot">·</span> Mumbai</span>
         <span>@vasprisin</span>
+        <button type="button" class="vp-cookie-settings" data-cc="show-preferencesModal" aria-haspopup="dialog">Cookie settings</button>
       </div>
     </div>
   </footer>
@@ -1406,25 +1408,9 @@ const websiteJsonLd = {
       });
     });
   })();
-  // YouTube click-to-load: nothing is fetched from YouTube until the visitor
-  // presses play. Then the player loads from youtube-nocookie.com and starts.
-  (function () {
-    document.addEventListener("click", function (e) {
-      var btn = e.target.closest && e.target.closest(".vp-yt-facade");
-      if (!btn) return;
-      var id = btn.getAttribute("data-yt-id");
-      if (!id || !/^[\w-]+$/.test(id)) return;
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
-      f.title = btn.getAttribute("data-yt-title") || "YouTube video player";
-      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      f.allowFullscreen = true;
-      f.referrerPolicy = "strict-origin-when-cross-origin";
-      btn.replaceWith(f);
-      f.focus();
-    });
-  })();
+  // YouTube click-to-load now lives in components/CookieConsent.astro (embeds category).
 </script>
 
+<CookieConsent />
 </body>
 </html>
