@@ -3792,3 +3792,26 @@ html { overflow-x: clip; max-width: 100vw; }
 .vp-news-card-form,
 .vp-news-inline-form { min-width: 0; max-width: 100%; }
 .vp-input { min-width: 0; max-width: 100%; }
+
+/* ---------- YouTube click-to-load (nothing loads from YouTube until play) ---------- */
+.vp-yt-facade {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 0; border: 0; margin: 0;
+  background: #0f0f0f;
+  color: rgba(245, 241, 232, 0.72);
+  cursor: pointer;
+}
+.vp-yt-facade svg { width: 68px; height: 48px; }
+.vp-yt-facade .vp-yt-play-bg { fill: #212121; fill-opacity: 0.85; transition: fill 0.2s ease, fill-opacity 0.2s ease; }
+.vp-yt-facade .vp-yt-play-arrow { fill: #fff; }
+.vp-yt-facade:hover .vp-yt-play-bg,
+.vp-yt-facade:focus-visible .vp-yt-play-bg { fill: #f00; fill-opacity: 1; }
+.vp-yt-facade:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.vp-yt-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

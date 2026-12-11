@@ -29,15 +29,15 @@ const blogJsonLd = {
 };
 ---
 <BlogLayout
-  title="Blog — Priyanshu Singh"
+  title="Blog — Priyanshu Singh | vasprisin"
   description="Notes on capital, pipeline, and operating across London, Dubai, and Mumbai. By Priyanshu Singh."
   canonical={`${SITE_URL}/blog`}
   ogType="website"
   jsonLd={blogJsonLd}>
 
-  <section class="vp-band vp-band--light">
+  <div class="vp-band vp-band--light">
     <div class="vp-band-inner">
-      <section class="vp-section vp-blog-shell">
+      <section id="posts" class="vp-section vp-blog-shell" data-section="posts" data-section-v="1">
 
         <div class="vp-section-head">
           <h1 class="vp-section-title">Notes on <em>capital, pipeline, and operating.</em></h1>
@@ -117,6 +117,6 @@ const blogJsonLd = {
         </div>
       </section>
     </div>
-  </section>
+  </div>
 
 </BlogLayout>

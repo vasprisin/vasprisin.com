@@ -12,6 +12,7 @@ export async function GET(context) {
     description:
       'Notes on capital, pipeline, and operating across London, Dubai, and Mumbai. By Priyanshu Singh.',
     site: context.site,
+    trailingSlash: false,
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,

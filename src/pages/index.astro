@@ -3,7 +3,7 @@ import { FEATURED, altFor } from '../data/gallery';
 
 export const prerender = true;
 const SITE_URL = 'https://vasprisin.com';
-const pageTitle = 'Priyanshu Singh — vasprisin';
+const pageTitle = 'Priyanshu Singh — Founder & Operator | vasprisin';
 const pageDescription = 'Priyanshu Singh — founder, operator. Dolta, Capital Hunt, and seven other ventures. LDN / DXB / BOM.';
 const ogImage = new URL('/assets/priyanshu-portrait.png', SITE_URL).toString();
 
@@ -17,7 +17,7 @@ const personJsonLd = {
   jobTitle: 'Founder & Operator',
   description: pageDescription,
   worksFor: [
-    { '@type': 'Organization', name: 'Dolta', url: 'https://dolta.io' },
+    { '@type': 'Organization', name: 'Dolta', url: 'https://dolta.ai' },
     { '@type': 'Organization', name: 'Capital Hunt', url: 'https://capitalhunt.io' },
   ],
   sameAs: [
@@ -91,7 +91,7 @@ const websiteJsonLd = {
   <!-- ============================================================
        HEADER
        ============================================================ -->
-  <header class="vp-header" id="vp-header">
+  <header class="vp-header" id="vp-header" data-section="header" data-section-v="1">
     <div class="vp-rule-strong-top"></div>
     <div class="vp-header-inner">
       <button class="vp-menu-btn" id="vp-menu-btn" aria-label="Open menu" aria-controls="vp-drawer" aria-expanded="false">
@@ -130,9 +130,9 @@ const websiteJsonLd = {
     <!-- ============================================================
          HERO  (light)
          ============================================================ -->
-    <section class="vp-band vp-band--light">
+    <div class="vp-band vp-band--light">
       <div class="vp-band-inner">
-        <section id="top" class="vp-hero">
+        <section id="top" class="vp-hero" data-section="hero" data-section-v="1">
           <div class="vp-hero-grid">
             <div class="vp-hero-left">
               <h1 class="vp-hero-name">Priyanshu&nbsp;<em>Singh</em></h1>
@@ -169,14 +169,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          NUMBERS  (dark)
          ============================================================ -->
-    <section class="vp-band vp-band--dark" aria-label="Numbers at a glance">
+    <div class="vp-band vp-band--dark">
       <div class="vp-band-inner">
-        <section class="vp-section vp-section-numbers">
+        <section id="stats" class="vp-section vp-section-numbers" data-section="stats" data-section-v="1" aria-label="Numbers at a glance">
           <div class="vp-numbers-head">
             <h2 class="vp-numbers-title">Some <em>Highlights.</em></h2>
           </div>
@@ -216,14 +216,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          ABOUT  (light)
          ============================================================ -->
-    <section class="vp-band vp-band--light vp-band--ends-with-portrait">
+    <div class="vp-band vp-band--light vp-band--ends-with-portrait">
       <div class="vp-band-inner">
-        <section id="about" class="vp-section vp-section--about">
+        <section id="about" class="vp-section vp-section--about" data-section="about" data-section-v="1">
           <div class="vp-section-head vp-section-head--center">
             <div class="vp-eyebrow">
               <span class="vp-eyebrow-num">01</span>
@@ -291,14 +291,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          COMPANIES  (light)
          ============================================================ -->
-    <section class="vp-band vp-band--light">
+    <div class="vp-band vp-band--light">
       <div class="vp-band-inner">
-        <section id="companies" class="vp-section">
+        <section id="companies" class="vp-section" data-section="about" data-section-v="1">
           <div class="vp-section-head vp-section-head--noline">
             <div class="vp-eyebrow">
               <span class="vp-eyebrow-num">02</span>
@@ -448,14 +448,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          GALLERY  (dark) — 3 × 3 plates + view-gallery CTA
          ============================================================ -->
-    <section class="vp-band vp-band--dark">
+    <div class="vp-band vp-band--dark">
       <div class="vp-band-inner">
-        <section id="gallery" class="vp-section">
+        <section id="gallery" class="vp-section" data-section="posts" data-section-v="1">
           <div class="vp-section-head">
             <div class="vp-eyebrow">
               <span class="vp-eyebrow-num">03</span>
@@ -482,14 +482,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          ACHIEVEMENTS  (light)
          ============================================================ -->
-    <section class="vp-band vp-band--light">
+    <div class="vp-band vp-band--light">
       <div class="vp-band-inner">
-        <section id="achievements" class="vp-section">
+        <section id="achievements" class="vp-section" data-section="proof" data-section-v="1">
           <div class="vp-section-head">
             <div class="vp-eyebrow">
               <span class="vp-eyebrow-num">04</span>
@@ -533,14 +533,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          LETTERS OF RECOMMENDATION  (light)
          ============================================================ -->
-    <section class="vp-band vp-band--light">
+    <div class="vp-band vp-band--light">
       <div class="vp-band-inner">
-        <section id="letters" class="vp-section">
+        <section id="letters" class="vp-section" data-section="proof" data-section-v="1">
           <div class="vp-section-head">
             <div class="vp-eyebrow">
               <span class="vp-eyebrow-num">05</span>
@@ -636,14 +636,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          TESTIMONIALS  (dark)
          ============================================================ -->
-    <section class="vp-band vp-band--dark">
+    <div class="vp-band vp-band--dark">
       <div class="vp-band-inner">
-        <section id="testimonials" class="vp-section">
+        <section id="testimonials" class="vp-section" data-section="proof" data-section-v="1">
           <div class="vp-section-head">
             <div class="vp-eyebrow">
               <span class="vp-eyebrow-num">06</span>
@@ -658,44 +658,32 @@ const websiteJsonLd = {
             <!-- Featured full-width video — Natu Myers -->
             <div class="vp-video-hero">
               <div class="vp-video-frame is-wide">
-                <iframe
-                  src="https://www.youtube.com/embed/RTvPRb0PPf0"
-                  title="YouTube video player"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <button type="button" class="vp-yt-facade" data-yt-id="RTvPRb0PPf0" data-yt-title="YouTube video player" aria-label="Play video (loads YouTube)">
+                  <svg viewBox="0 0 68 48" aria-hidden="true"><path class="vp-yt-play-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z"></path><path class="vp-yt-play-arrow" d="M45 24 27 14v20z"></path></svg>
+                  <span class="vp-yt-note">Plays from YouTube</span>
+                </button>
               </div>
             </div>
 
             <!-- Three shorts in a row, no captions -->
             <div class="vp-shorts-row">
               <div class="vp-video-frame is-short">
-                <iframe
-                  src="https://www.youtube.com/embed/PoUcvDozjLc"
-                  title="YouTube video player"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <button type="button" class="vp-yt-facade" data-yt-id="PoUcvDozjLc" data-yt-title="YouTube video player" aria-label="Play video (loads YouTube)">
+                  <svg viewBox="0 0 68 48" aria-hidden="true"><path class="vp-yt-play-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z"></path><path class="vp-yt-play-arrow" d="M45 24 27 14v20z"></path></svg>
+                  <span class="vp-yt-note">Plays from YouTube</span>
+                </button>
               </div>
               <div class="vp-video-frame is-short">
-                <iframe
-                  src="https://www.youtube.com/embed/HaKU8Y9QgFI"
-                  title="YouTube video player"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <button type="button" class="vp-yt-facade" data-yt-id="HaKU8Y9QgFI" data-yt-title="YouTube video player" aria-label="Play video (loads YouTube)">
+                  <svg viewBox="0 0 68 48" aria-hidden="true"><path class="vp-yt-play-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z"></path><path class="vp-yt-play-arrow" d="M45 24 27 14v20z"></path></svg>
+                  <span class="vp-yt-note">Plays from YouTube</span>
+                </button>
               </div>
               <div class="vp-video-frame is-short">
-                <iframe
-                  src="https://www.youtube.com/embed/b-pgBNGxAD4"
-                  title="YouTube video player"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <button type="button" class="vp-yt-facade" data-yt-id="b-pgBNGxAD4" data-yt-title="YouTube video player" aria-label="Play video (loads YouTube)">
+                  <svg viewBox="0 0 68 48" aria-hidden="true"><path class="vp-yt-play-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z"></path><path class="vp-yt-play-arrow" d="M45 24 27 14v20z"></path></svg>
+                  <span class="vp-yt-note">Plays from YouTube</span>
+                </button>
               </div>
             </div>
           </div>
@@ -723,14 +711,14 @@ const websiteJsonLd = {
 
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          EMPLOYEE TESTIMONIALS  (dark)
          ============================================================ -->
-    <section class="vp-band vp-band--dark">
+    <div class="vp-band vp-band--dark">
       <div class="vp-band-inner">
-        <section id="employee" class="vp-section">
+        <section id="employee" class="vp-section" data-section="team" data-section-v="1">
           <div class="vp-section-head">
             <div class="vp-eyebrow">
               <span class="vp-eyebrow-num">07</span>
@@ -780,14 +768,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          YOUTUBE  (light)
          ============================================================ -->
-    <section class="vp-band vp-band--light">
+    <div class="vp-band vp-band--light">
       <div class="vp-band-inner">
-        <section id="youtube" class="vp-section">
+        <section id="youtube" class="vp-section" data-section="posts" data-section-v="1">
           <div class="vp-section-head">
             <div class="vp-eyebrow">
               <span class="vp-eyebrow-num">08</span>
@@ -804,13 +792,10 @@ const websiteJsonLd = {
           <div class="vp-videos-grid vp-videos-grid--three">
             <div class="vp-video">
               <div class="vp-video-frame is-wide">
-                <iframe
-                  src="https://www.youtube.com/embed/SKC4g9BIY0g"
-                  title="YouTube — episode 01"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <button type="button" class="vp-yt-facade" data-yt-id="SKC4g9BIY0g" data-yt-title="YouTube — episode 01" aria-label="Play video: episode 01 (loads YouTube)">
+                  <svg viewBox="0 0 68 48" aria-hidden="true"><path class="vp-yt-play-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z"></path><path class="vp-yt-play-arrow" d="M45 24 27 14v20z"></path></svg>
+                  <span class="vp-yt-note">Plays from YouTube</span>
+                </button>
               </div>
               <div class="vp-video-cap">
                 Episode · 01<em>AI</em>
@@ -818,13 +803,10 @@ const websiteJsonLd = {
             </div>
             <div class="vp-video">
               <div class="vp-video-frame is-wide">
-                <iframe
-                  src="https://www.youtube.com/embed/CoewQydQ37w"
-                  title="YouTube — episode 02"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <button type="button" class="vp-yt-facade" data-yt-id="CoewQydQ37w" data-yt-title="YouTube — episode 02" aria-label="Play video: episode 02 (loads YouTube)">
+                  <svg viewBox="0 0 68 48" aria-hidden="true"><path class="vp-yt-play-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z"></path><path class="vp-yt-play-arrow" d="M45 24 27 14v20z"></path></svg>
+                  <span class="vp-yt-note">Plays from YouTube</span>
+                </button>
               </div>
               <div class="vp-video-cap">
                 Episode · 02<em>Go-to-market</em>
@@ -832,13 +814,10 @@ const websiteJsonLd = {
             </div>
             <div class="vp-video">
               <div class="vp-video-frame is-wide">
-                <iframe
-                  src="https://www.youtube.com/embed/8LSCV8aVJDM"
-                  title="YouTube — episode 03"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <button type="button" class="vp-yt-facade" data-yt-id="8LSCV8aVJDM" data-yt-title="YouTube — episode 03" aria-label="Play video: episode 03 (loads YouTube)">
+                  <svg viewBox="0 0 68 48" aria-hidden="true"><path class="vp-yt-play-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z"></path><path class="vp-yt-play-arrow" d="M45 24 27 14v20z"></path></svg>
+                  <span class="vp-yt-note">Plays from YouTube</span>
+                </button>
               </div>
               <div class="vp-video-cap">
                 Episode · 03<em>Capital raises</em>
@@ -854,14 +833,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          NEWSLETTER  (light) — small, before contact
          ============================================================ -->
-    <section class="vp-band vp-band--light">
+    <div class="vp-band vp-band--light">
       <div class="vp-band-inner">
-        <section id="newsletter" class="vp-section vp-section--newsletter">
+        <section id="newsletter" class="vp-section vp-section--newsletter" data-section="newsletter" data-section-v="1">
           <div class="vp-news-card">
             <div class="vp-news-card-left">
               <div class="vp-eyebrow">
@@ -887,14 +866,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          CONTACT  (light)
          ============================================================ -->
-    <section class="vp-band vp-band--light">
+    <div class="vp-band vp-band--light">
       <div class="vp-band-inner">
-        <section id="contact" class="vp-section vp-section-contact">
+        <section id="contact" class="vp-section vp-section-contact" data-section="contact" data-section-v="1">
           <div class="vp-section-head">
             <div class="vp-eyebrow">
               <span class="vp-eyebrow-num">09</span>
@@ -972,14 +951,14 @@ const websiteJsonLd = {
           </div>
         </section>
       </div>
-    </section>
+    </div>
 
   </main>
 
   <!-- ============================================================
        FOOTER  (dark)
        ============================================================ -->
-  <footer class="vp-footer">
+  <footer class="vp-footer" data-section="footer" data-section-v="1">
     <div class="vp-footer-inner">
       <div class="vp-rule-strong"></div>
       <div class="vp-footer-grid">
@@ -1425,6 +1404,24 @@ const websiteJsonLd = {
           if (btn) { btn.disabled = false; btn.innerHTML = originalBtn; }
         }
       });
+    });
+  })();
+  // YouTube click-to-load: nothing is fetched from YouTube until the visitor
+  // presses play. Then the player loads from youtube-nocookie.com and starts.
+  (function () {
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest(".vp-yt-facade");
+      if (!btn) return;
+      var id = btn.getAttribute("data-yt-id");
+      if (!id || !/^[\w-]+$/.test(id)) return;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+      f.title = btn.getAttribute("data-yt-title") || "YouTube video player";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      btn.replaceWith(f);
+      f.focus();
     });
   })();
 </script>
